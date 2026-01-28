@@ -359,13 +359,12 @@ export const MainApp = () => {
             </button>
           ))}
         </div>
-        <a
-          href={REGISTRATION_EXTERNAL_LINK}
-          target="_blank"
+        <button
+          onClick={() => navigate("/register")}
           className="px-8 py-2 rounded-full border border-[#bc13fe]/40 bg-[#bc13fe]/10 text-white font-black text-[9px] tracking-widest uppercase hover:bg-[#bc13fe] hover:text-black transition-all shadow-[0_0_20px_rgba(188,19,254,0.3)]"
         >
           Join AI HackFest
-        </a>
+        </button>
       </nav>
 
       {/* Page 1: HOME - Joyful Hero */}
@@ -378,13 +377,7 @@ export const MainApp = () => {
         <FloatingParticles />
 
         <div className="relative z-30 text-center mb-16">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="mb-6 inline-block px-5 py-2 rounded-full border border-[#00f2ff]/30 bg-[#00f2ff]/5 text-[#00f2ff] text-[9px] font-black tracking-[0.5em] uppercase"
-          >
-            National AI Protocol 2025
-          </motion.div>
+          
           <motion.h1
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
@@ -761,7 +754,7 @@ export const MainApp = () => {
           <div className="flex items-center justify-center gap-3 mb-6">
             <Brain size={24} className="text-[#bc13fe]" />
             <span className="font-display font-black text-sm uppercase tracking-[0.5em]">
-              NEURAL NEXUS '25
+              AI HACKFEST
             </span>
           </div>
           <p className="text-[9px] tracking-[0.4em] font-black uppercase text-gray-500">

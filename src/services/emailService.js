@@ -1,6 +1,7 @@
 // Email Service - Sends confirmation emails via backend API
 
-const API_BASE_URL = 'http://localhost:5000';
+// Use relative URL for Vercel deployment, fallback to localhost for local dev
+const API_BASE_URL = import.meta.env.DEV ? 'http://localhost:5000' : '';
 
 /**
  * Send registration confirmation email via backend Gmail service

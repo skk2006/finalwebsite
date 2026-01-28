@@ -1,7 +1,8 @@
 const express = require('express');
 const cors = require('cors');
 const nodemailer = require('nodemailer');
-require('dotenv').config();
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -32,16 +33,42 @@ transporter.verify((error, success) => {
 // Email sending endpoint
 app.post('/api/send-email', async (req, res) => {
     try {
+        console.log('📨 Email request received');
         const { formData } = req.body;
 
         if (!formData) {
+            console.error('❌ No form data received');
             return res.status(400).json({
                 success: false,
                 error: 'Form data is required'
             });
         }
 
-        const { name, email, teamName, teamSize, teamMembers, selectedProblem, upiTransactionId } = formData;
+        // Extract form data with fallbacks for optional fields
+        const {
+            name,
+            email,
+            teamName,
+            teamSize,
+            teamMembers,
+            selectedProblem,
+            upiTransactionId = 'N/A',
+            collegeName = 'N/A',
+            department = 'N/A',
+            pptLink = 'N/A'
+        } = formData;
+
+        // Validate required fields
+        if (!name || !email || !teamName) {
+            console.error('❌ Missing required fields:', { name, email, teamName });
+            return res.status(400).json({
+                success: false,
+                error: 'Missing required fields: name, email, or teamName'
+            });
+        }
+
+        console.log('📧 Sending confirmation email to:', email);
+        console.log('📧 Team:', teamName, '| Leader:', name);
 
         // Format team members list for email
         const teamMembersList = teamMembers
@@ -89,6 +116,21 @@ app.post('/api/send-email', async (req, res) => {
                         <p>Thank you for registering for our hackathon! Your registration has been successfully received.</p>
                         
                         <div class="info-box">
+                            <div class="info-label">Team Leader Email</div>
+                            <div class="info-value">${email}</div>
+                        </div>
+                        
+                        <div class="info-box">
+                            <div class="info-label">College Name</div>
+                            <div class="info-value">${collegeName}</div>
+                        </div>
+                        
+                        <div class="info-box">
+                            <div class="info-label">Department</div>
+                            <div class="info-value">${department}</div>
+                        </div>
+                        
+                        <div class="info-box">
                             <div class="info-label">Team Name</div>
                             <div class="info-value">${teamName}</div>
                         </div>
@@ -103,10 +145,11 @@ app.post('/api/send-email', async (req, res) => {
                             <div class="info-value">${selectedProblem}</div>
                         </div>
                         
-                        <div class="info-box">
-                            <div class="info-label">UPI Transaction ID</div>
-                            <div class="info-value">${upiTransactionId}</div>
-                        </div>
+                        ${pptLink !== 'N/A' ? `<div class="info-box">
+                            <div class="info-label">PPT Link</div>
+                            <div class="info-value"><a href="${pptLink}">${pptLink}</a></div>
+                        </div>` : ''}
+                        
                         
                         <h3>👥 Team Members</h3>
                         <table>
